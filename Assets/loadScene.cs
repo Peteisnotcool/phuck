@@ -4,10 +4,11 @@ using UnityEngine.SceneManagement;
 
 public class loadScene : MonoBehaviour
 {
-    public Collider cldr;
+    //public Collider cldr;
     public bool playerInZone = false;
     public string locationName;
     public Text text;
+    public string sceneToLoad;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -22,7 +23,7 @@ public class loadScene : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.E))
             {
-                SceneManager.LoadScene("greyBox");
+                SceneManager.LoadScene(sceneToLoad);
             }
         }
     }
