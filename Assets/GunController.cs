@@ -60,59 +60,62 @@ public class GunController : MonoBehaviour
     void Update()
     {
 
-
-        shotTimer -= Time.deltaTime;
-        if (Input.GetMouseButtonDown(0) || Input.GetMouseButton(0))
+        if (topDownPlayer.instance.canMove == true && topDownPlayer.instance.isRolling == false)
         {
-            if (shotTimer <= 0)
-            {
-                if (currentAmmo >= 1)
-                {
-                    if (canShoot == true)
-                        shoot();
 
+            shotTimer -= Time.deltaTime;
+            if (Input.GetMouseButtonDown(0) || Input.GetMouseButton(0))
+            {
+                if (shotTimer <= 0)
+                {
+                    if (currentAmmo >= 1)
+                    {
+                        if (canShoot == true)
+                            shoot();
+
+                    }
+                }
+
+            }
+
+
+
+            if (Input.GetKeyDown(KeyCode.R))
+            {
+                if (isRealoading != true)
+                {
+                    StartCoroutine(Reload());
                 }
             }
 
-        }
-
-
-
-        if (Input.GetKeyDown(KeyCode.R))
-        {
-            if (isRealoading != true)
+            if (currentAmmo <= 0)
             {
-                StartCoroutine(Reload());
+                if (isRealoading != true)
+                {
+                    StartCoroutine(Reload());
+                }
             }
-        }
 
-        if (currentAmmo <= 0)
-        {
-            if (isRealoading != true)
+            if (isJammed == true)
             {
-                StartCoroutine(Reload());
+                if (Input.GetKeyDown(KeyCode.F))
+                {
+                    StartCoroutine(unJam());
+                }
             }
-        }
 
-        if (isJammed == true)
-        {
-            if (Input.GetKeyDown(KeyCode.F))
+            if (ShotCounter >= 30)
             {
-                StartCoroutine(unJam());
-            }
-        }
+                int JamChance = Random.Range(0, 100);
 
-        if (ShotCounter >= 30)
-        {
-            int JamChance = Random.Range(0, 100);
-
-            if (JamChance <= ChanceToJam)
-            {
-                canShoot = false;
-                isJammed = true;
-                Debug.LogWarning("Gun Jammed");
+                if (JamChance <= ChanceToJam)
+                {
+                    canShoot = false;
+                    isJammed = true;
+                    Debug.LogWarning("Gun Jammed");
+                }
+                ShotCounter = 0;
             }
-            ShotCounter = 0;
         }
 
     }

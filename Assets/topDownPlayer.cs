@@ -1,18 +1,32 @@
+using System.Collections;
 using UnityEngine;
 
 public class topDownPlayer : MonoBehaviour
 {
+
     private Vector2 moveInput;
     public float speed;
     private Rigidbody2D rb;
 
     private Camera cam;
 
+    public GameObject ArmGO;
     public Transform Arm;
+    private Animator anim;
 
     private float orgSpeed, slowSpeed;
 
-    private bool canMove;
+    [HideInInspector]
+    public bool isRolling;
+
+    public float rollingSpeed;
+    public float rollTime;
+    public float timeBetweenRolls;
+    private float rollTimer;
+
+    [HideInInspector]
+    public bool canMove;
+    
 
     public static topDownPlayer instance;
 
@@ -25,8 +39,10 @@ public class topDownPlayer : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        anim = GetComponent<Animator>();
         cam = Camera.main;
         orgSpeed = speed;
+        rollTimer = timeBetweenRolls;
         slowSpeed = orgSpeed - 2f;
         canMove = true;
     }
@@ -34,6 +50,12 @@ public class topDownPlayer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
+        if(playerHealthController.instance.currentHealth == 0)
+        {
+            canMove = false;
+        }
+
         if (canMove == true)
         {
 
@@ -44,6 +66,15 @@ public class topDownPlayer : MonoBehaviour
             moveInput.Normalize();
             rb.linearVelocity = moveInput * speed;
 
+            if (Input.GetKeyDown(KeyCode.Space) && !isRolling && rollTimer <= 0)
+            {
+                StartCoroutine(roll());
+            }
+
+            if(rollTimer > 0)
+            {
+                rollTimer -= Time.deltaTime;
+            }
 
             if (mousepos.x < screenpos.x)
             {
@@ -70,4 +101,26 @@ public class topDownPlayer : MonoBehaviour
 
         }
     }
+
+    IEnumerator roll()
+    {
+        ArmGO.SetActive(false);
+        anim.SetTrigger("startRoll");
+        speed = rollingSpeed;
+        isRolling = true;
+        playerHealthController.instance.isInvincable = true;
+
+        yield return new WaitForSeconds(rollTime);
+
+        speed = orgSpeed;
+        isRolling = false;
+        playerHealthController.instance.isInvincable = false;
+        rollTimer = timeBetweenRolls;
+        ArmGO.SetActive(true);
+        Debug.Log("roll finished");
+        yield return null;
+    }
+
+
+
 }
