@@ -1,0 +1,18 @@
+{
+  "projectFileVersion": 3,
+  "sourceFiles": [
+    "intro.yarn"
+  ],
+  "excludeFiles": [
+    "**/*~/*",
+    "./Samples/Yarn Spinner*/*"
+  ],
+  "localisation": {
+    "en": {
+      "assets": "PlaceHolder"
+    }
+  },
+  "baseLanguage": "en",
+  "compilerOptions": {},
+  "definitionsFiles": []
+}

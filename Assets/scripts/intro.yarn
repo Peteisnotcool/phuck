@@ -1,0 +1,19 @@
+﻿title: intro
+position: 4,1
+---
+<<switchcamera>>
+dick ed: Wow how did you get here I rarely see outsiders in this valley	
+Player: you know what why dont you mind your own buisness
+dick ed: your lucky you ran into me rather than the others who live in the valley
+-> How long have you lived in this valley
+	dick ed: my whole life I have never been able to leave
+-> Can I leave it sucks here
+    dick ed: You sure can!
+    dick ed: For example, suicide is always an option
+    dick ed: no one goes in or out though you are the first fresh face I have seen in generations
+    -> Where should I go I need to leave this valley
+        dick ed: You must go north and find the gates
+    -> where would be a good place to sleep tonight 
+        dick ed: hahahahahahahahahahahahahahahahahahahahahahahah
+	dick ed: nobody sleeps in this valley
+===
